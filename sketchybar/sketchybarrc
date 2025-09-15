@@ -1,37 +1,40 @@
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 
 
-sketchybar --bar position=top height=33 blur_radius=30 color=0x40000000
+sketchybar --bar position=top height=35 blur_radius=30 color=0x40000000
 
 
 default=(
-  padding_left=5
-  padding_right=5
+  padding_left=1
+  padding_right=1
   icon.font="Hack Nerd Font:Bold:12.0"
   label.font="Hack Nerd Font:Bold:12.0"
   icon.color=0xffffffff
   label.color=0xffffffff
-  icon.padding_left=4
-  icon.padding_right=4
-  label.padding_left=4
-  label.padding_right=4
+  icon.padding_left=2
+  icon.padding_right=2
+  label.padding_left=2
+  label.padding_right=2
 )
 sketchybar --default "${default[@]}"
 
 
-SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10")
+SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11")
 for i in "${!SPACE_ICONS[@]}"
 do
   sid="$(($i+1))"
   space=(
     space="$sid"
     icon="${SPACE_ICONS[i]}"
-    icon.padding_left=7
-    icon.padding_right=7
+    icon.padding_left=5
+    icon.padding_right=5
     background.color=0x40ffffff
     background.corner_radius=5
-    background.height=25
-    label.drawing=off
+    background.height=22
+    label.drawing=on
+    label.font="sketchybar-app-font:Regular:13.0"
+    label.padding_left=1
+    label.padding_right=1
     script="$PLUGIN_DIR/space.sh"
     click_script="yabai -m space --focus $sid"
   )
@@ -55,14 +58,14 @@ sketchybar --add item clock right \
            --subscribe battery system_woke power_source_change
 
 
-# Add spaces container
-sketchybar --add space all \
-           --set all script="~/.config/sketchybar/plugins/spaces_apps.sh" \
-                       update_freq=2 \
-                       label.color=0xffffffff \
-                       icon.drawing=off \
-                       background.padding_left=5 \
-                       background.padding_right=5
+# Hidden updater item to set per-space app icons
+sketchybar --add item spaces.updater left \
+           --set spaces.updater script="~/.config/sketchybar/plugins/spaces_apps.sh" \
+                                 update_freq=2 \
+                                 drawing=off \
+                                 icon.drawing=off \
+                                 label.drawing=off \
+           --subscribe spaces.updater space_change front_app_switched windows_on_spaces window_focus
 
 
 sketchybar --update
